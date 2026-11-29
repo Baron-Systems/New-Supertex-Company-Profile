@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id            Int      @id @default(autoincrement())
+  slug          String   @unique
+  nameEn        String
+  nameAr        String
+  /// One of the keys in lib/categories.ts
+  category      String
+  descriptionEn String   @default("")
+  descriptionAr String   @default("")
+  /// File name inside /uploads, or null
+  image         String?
+  origin        String?
+  /// Comma-separated unit keys from lib/units.ts that customers may order in; the first is the default
+  units         String   @default("piece")
+  featured      Boolean  @default(false)
+  published     Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([category, published])
+  @@index([featured, published])
+}
+
+model LoginAttempt {
+  id        Int      @id @default(autoincrement())
+  ip        String
+  createdAt DateTime @default(now())
+
+  @@index([ip, createdAt])
+}
+
+model QuoteRequest {
+  id           Int      @id @default(autoincrement())
+  name         String
+  organization String   @default("")
+  phone        String
+  email        String   @default("")
+  message      String
+  product      String   @default("")
+  /// JSON: [{ slug, nameEn, nameAr, qty, unit }]
+  items        String   @default("[]")
+  locale       String   @default("ar")
+  ip           String   @default("")
+  handled      Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@index([handled, createdAt])
+  @@index([ip, createdAt])
+}
+
+/// Home page slider banners, managed in /admin/banners
+model Banner {
+  id         Int      @id @default(autoincrement())
+  titleAr    String
+  titleEn    String
+  subtitleAr String   @default("")
+  subtitleEn String   @default("")
+  ctaAr      String   @default("")
+  ctaEn      String   @default("")
+  /// Internal path (e.g. /products?category=sutures) or full URL
+  link       String   @default("")
+  image      String
+  active     Boolean  @default(true)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+}
+
+/// Brand logos strip, managed in /admin/brands. Show only formally confirmed brands.
+model Brand {
+  id        Int      @id @default(autoincrement())
+  name      String
+  logo      String
+  url       String   @default("")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+/// Optional photo per portfolio category (key from lib/categories.ts)
+model CategorySetting {
+  key    String  @id
+  image  String?
+  /// Hidden categories and all their products disappear from the public site
+  hidden Boolean @default(false)
+}

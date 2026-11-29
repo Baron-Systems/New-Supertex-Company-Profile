@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; } @media (min-width: 1024px) { html { scroll-padding-top: 8.5rem; } }
+  body { @apply bg-white text-ink antialiased; font-feature-settings: "kern"; }
+  [dir="rtl"] body { line-height: 1.75; }
+  ::selection { background: #47c0aa; color: #12234a; }
+  :focus-visible { outline: 2px solid #2d5bb1; outline-offset: 2px; }
+  h1, h2, h3 { text-wrap: balance; font-family: var(--font-cairo), "Segoe UI", Tahoma, sans-serif; }
+  p { text-wrap: pretty; }
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+}
+
+@layer components {
+  .kicker {
+    @apply flex items-center gap-3 text-[13px] font-semibold text-teal-700;
+  }
+  [dir="ltr"] .kicker { @apply uppercase tracking-[0.08em]; }
+  /* the medical "+" in a rounded teal tile, from the company profile */
+  .kicker::before {
+    content: "+";
+    @apply flex h-5 w-5 shrink-0 items-center justify-center rounded-sm bg-teal text-[15px] font-bold leading-none text-navy;
+  }
+  .on-dark .kicker { @apply text-teal; }
+  .display { font-family: var(--font-cairo), "Segoe UI", Tahoma, sans-serif; }
+
+  .h2 { @apply text-[28px] font-bold leading-tight text-navy md:text-[32px] md:leading-[40px]; }
+  .lead { @apply text-lg leading-relaxed text-slate; }
+
+  .btn { @apply inline-flex h-12 items-center justify-center gap-2 rounded px-5 text-[15px] font-semibold transition-colors; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-deep; }
+  .btn-outline { @apply btn border border-line-strong text-navy hover:border-navy hover:bg-navy hover:text-white; }
+  .btn-teal { @apply btn bg-teal text-navy hover:bg-white; }
+
+  .section { @apply py-16 md:py-24; }
+  .section-grid { @apply block; }
+  .section-head { @apply mb-10 max-w-3xl md:mb-12; }
+  .section-body { @apply block; }
+  /* numbered steps: navy number in a teal circle */
+  .num-circle { @apply num flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal text-[15px] font-bold text-navy; font-family: var(--font-cairo), sans-serif; }
+  .card { @apply rounded border border-line bg-white p-6; }
+  .tag { @apply inline-flex items-center rounded-full border border-line bg-paper px-3.5 py-1.5 text-sm font-medium text-navy; }
+}
+
+/* Small fade-in on scroll; nothing at all when the visitor prefers reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+  html.js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@layer components {
+  .field {
+    @apply block w-full rounded border border-line bg-white px-3 py-2.5 text-[15px] text-ink outline-none transition-colors placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/15;
+  }
+  .field[aria-invalid="true"] { @apply border-red-400; }
+}
+
+/* Sourcing map: arcs draw out from Hebron when the map scrolls into view; the hub pulses */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .route-map .route-arc { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  html.js .route-map.is-visible .route-arc { animation: route-draw 1.4s cubic-bezier(.4,0,.2,1) forwards; }
+  .route-pulse { animation: route-pulse 2.4s ease-out infinite; }
+}
+@keyframes route-draw { to { stroke-dashoffset: 0; } }
+@keyframes route-pulse { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
+
+/* Brand logos: endless slow scroll; pauses on hover; static wrap when reduced motion is preferred */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-track { animation: brand-scroll 40s linear infinite; }
+  .brand-marquee:hover .brand-track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-track { width: auto; flex-wrap: wrap; justify-content: center; }
+  .brand-track > .dup { display: none; }
+}
+@keyframes brand-scroll { to { transform: translateX(calc(-50% - 0.5rem)); } }
+
+/* Horizontal product rows */
+.row-scroll { scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; }
+.row-scroll::-webkit-scrollbar { display: none; }
+.row-scroll > li { scroll-snap-align: start; }

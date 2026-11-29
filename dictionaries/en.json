@@ -1,0 +1,554 @@
+{
+  "meta": {
+    "title": "New Supertex for Medical Supplies — Hebron, Palestine",
+    "description": "Medical consumables, surgical supplies and hospital products for healthcare providers across Palestine since 2012. 8,600 m² of warehousing in the West Bank and Gaza."
+  },
+  "lang": {
+    "switchLabel": "العربية",
+    "switchShort": "ع",
+    "switchAria": "Switch to Arabic"
+  },
+  "nav": {
+    "about": "About us",
+    "portfolio": "Portfolio",
+    "products": "Products",
+    "solutions": "Solutions",
+    "infrastructure": "Infrastructure",
+    "sourcing": "Sourcing",
+    "partners": "Manufacturers",
+    "contact": "Contact us",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "home": "Home",
+    "distribution": "Distribution",
+    "requests": "Requests"
+  },
+  "hero": {
+    "eyebrow": "Medical supplies since 2012",
+    "title": "Building health together.",
+    "lead": "Providing high-quality medical products that meet international standards, with reliable service and timely delivery.",
+    "ctaContact": "Contact us",
+    "ctaWhatsapp": "WhatsApp",
+    "ctaProducts": "Browse products",
+    "pillars": [
+      "High quality products",
+      "International standards",
+      "Reliable service",
+      "Timely delivery"
+    ],
+    "titleStart": "Building health",
+    "titleAccent": "together",
+    "ctaQuote": "Request a quote",
+    "imageAlt": "New Supertex headquarters building"
+  },
+  "facts": [
+    {
+      "value": "2012",
+      "label": "Established"
+    },
+    {
+      "value": "14+",
+      "label": "Years of experience"
+    },
+    {
+      "value": "8,600 m²",
+      "label": "Warehousing capacity"
+    },
+    {
+      "value": "Hebron",
+      "label": "Headquarters"
+    },
+    {
+      "value": "West Bank & Gaza",
+      "label": "Nationwide reach"
+    }
+  ],
+  "about": {
+    "more": "More about us",
+    "kicker": "Company overview",
+    "title": "A trusted medical supply partner built on quality, reliability, supply continuity and nationwide reach.",
+    "p1": "New Supertex for Medical Supplies has been operating since 2012, serving the Palestinian healthcare market with medical consumables, surgical supplies and supporting hospital products. The company has built its business around dependable sourcing, responsive customer service and continuity of supply.",
+    "p2": "Today, New Supertex operates across Palestine, with locations in the West Bank and Gaza and a total warehousing capacity of 8,600 m². We connect healthcare providers with reliable medical products and international manufacturing markets.",
+    "storyTitle": "Our story",
+    "story": "Established in 2012, New Supertex has grown through a practical focus on healthcare supply, strong customer relationships and product reliability. The company continues to expand its portfolio and sourcing network while strengthening its position as a professional medical supply partner.",
+    "missionTitle": "Mission",
+    "mission": "To provide innovative, high-quality medical supplies and equipment that contribute to better health outcomes and more effective healthcare delivery. We are committed to meeting customer needs through reliable products and integrated services while maintaining high standards of quality and safety.",
+    "visionTitle": "Vision",
+    "vision": "To become a first-choice medical supply partner across Palestine by building strong customer partnerships and delivering integrated healthcare solutions that contribute to better quality of care.",
+    "roleTitle": "Our role",
+    "role": "To help healthcare providers access dependable medical products through a professional supply partner."
+  },
+  "values": {
+    "kicker": "Brand values",
+    "title": "What we hold ourselves to",
+    "items": [
+      {
+        "name": "Quality",
+        "text": "Products selected with a clear focus on reliability and healthcare needs."
+      },
+      {
+        "name": "Reliability",
+        "text": "Consistent service and dependable supply for healthcare institutions."
+      },
+      {
+        "name": "Partnership",
+        "text": "Long-term relationships with customers and international manufacturers."
+      },
+      {
+        "name": "Responsiveness",
+        "text": "A practical, customer-focused approach to customer requests and delivery."
+      },
+      {
+        "name": "Safety",
+        "text": "A commitment to quality and safety across all our medical supply activities."
+      }
+    ],
+    "promiseTitle": "Our promise",
+    "promise": "Building Health Together — through quality products, reliable service and timely delivery."
+  },
+  "portfolio": {
+    "kicker": "What we supply",
+    "title": "Medical consumables & portfolio",
+    "lead": "A comprehensive, practical portfolio designed around the everyday needs of hospitals, operating rooms and healthcare professionals.",
+    "items": {
+      "surgical-or": {
+        "name": "Surgical & Operating Room",
+        "text": "Surgical supplies, procedure packs and operating room requirements."
+      },
+      "sutures": {
+        "name": "Surgical Sutures",
+        "text": "Surgical suture products for clinical and procedural use."
+      },
+      "infection-ppe": {
+        "name": "Infection Prevention & PPE",
+        "text": "Masks, gowns, gloves, head covers, shoe covers and related protective products."
+      },
+      "wound-care": {
+        "name": "Wound Care",
+        "text": "Dressings, medical plasters, wound-care products and related consumables."
+      },
+      "anesthesia-respiratory": {
+        "name": "Anesthesia & Respiratory",
+        "text": "Consumables supporting anesthesia, airway management and respiratory care."
+      },
+      "critical-care": {
+        "name": "Critical Care & ICU",
+        "text": "Medical consumables supporting intensive care and other hospital departments."
+      },
+      "urology": {
+        "name": "Urology",
+        "text": "Consumables and supporting products for urological procedures and care."
+      },
+      "gynecology": {
+        "name": "Gynecology & Obstetrics",
+        "text": "Products supporting women's health, maternity and related clinical procedures."
+      },
+      "cardiology": {
+        "name": "Cardiology",
+        "text": "Selected consumables supporting cardiovascular care and procedures."
+      },
+      "diabetes": {
+        "name": "Diabetes Care",
+        "text": "Consumables supporting diabetes monitoring and routine care."
+      },
+      "laboratory": {
+        "name": "Laboratory & Diagnostics",
+        "text": "General laboratory and diagnostic consumables."
+      },
+      "orthopedics": {
+        "name": "Orthopedics",
+        "text": "Selected consumables and supporting products for orthopedic care."
+      },
+      "patient-care": {
+        "name": "Patient Care & General Hospital",
+        "text": "Everyday hospital consumables and patient-care essentials."
+      },
+      "apparel-footwear": {
+        "name": "Medical Apparel & Footwear",
+        "text": "Medical clothing, uniforms and practical healthcare footwear."
+      }
+    },
+    "focusLabel": "Focus",
+    "focus": [
+      "Hospitals",
+      "Operating rooms",
+      "Intensive care",
+      "Healthcare professionals"
+    ],
+    "productsCount": "{n} products",
+    "productsOne": "1 product"
+  },
+  "featured": {
+    "kicker": "Selected products",
+    "title": "From our catalog",
+    "viewAll": "View all products"
+  },
+  "solutions": {
+    "kicker": "How we support",
+    "title": "Healthcare supply solutions",
+    "lead": "From product sourcing to supply coordination, we support healthcare organizations through a clear, efficient and practical supply approach.",
+    "items": [
+      {
+        "title": "Hospitals",
+        "text": "Broad medical consumables and hospital supply coverage for day-to-day operations."
+      },
+      {
+        "title": "Critical care",
+        "text": "Consumables supporting intensive care units and other high-demand hospital departments."
+      },
+      {
+        "title": "Laboratory & diagnostics",
+        "text": "General consumables supporting laboratory and diagnostic workflows."
+      },
+      {
+        "title": "Operating rooms",
+        "text": "Procedure-focused supplies, surgical consumables and procedure packs for clinical environments."
+      },
+      {
+        "title": "Wound & specialized care",
+        "text": "Products supporting wound management and specialized clinical needs."
+      },
+      {
+        "title": "Healthcare professionals",
+        "text": "Practical products designed around the needs of healthcare teams and facilities."
+      }
+    ],
+    "flowTitle": "Our supply flow",
+    "flow": [
+      {
+        "title": "Source",
+        "text": "International manufacturing and sourcing markets"
+      },
+      {
+        "title": "Select",
+        "text": "Portfolio and product selection"
+      },
+      {
+        "title": "Store",
+        "text": "8,600 m² warehousing capacity"
+      },
+      {
+        "title": "Supply",
+        "text": "Delivery and customer support"
+      }
+    ]
+  },
+  "infra": {
+    "kicker": "Supply infrastructure",
+    "title": "8,600 m² of warehousing capacity supporting continuity and organized medical supply operations.",
+    "capacityLabel": "Total warehousing capacity",
+    "approachTitle": "Distribution approach",
+    "approach": "Our infrastructure is organized to support product availability, efficient stock management and responsive supply coordination for healthcare facilities across Palestine.",
+    "steps": [
+      {
+        "title": "Global sourcing",
+        "text": "Manufacturers & selected markets"
+      },
+      {
+        "title": "Warehousing",
+        "text": "Organized storage capacity"
+      },
+      {
+        "title": "Order coordination",
+        "text": "Customer-focused planning"
+      },
+      {
+        "title": "Delivery",
+        "text": "Nationwide supply support"
+      }
+    ],
+    "regions": [
+      {
+        "title": "West Bank",
+        "text": "Hebron headquarters and nationwide coverage."
+      },
+      {
+        "title": "Gaza",
+        "text": "A presence supporting the Palestinian healthcare market."
+      }
+    ]
+  },
+  "sourcing": {
+    "kicker": "Global sourcing",
+    "title": "Connecting Palestine to global manufacturing markets",
+    "lead": "Our sourcing direction extends across established healthcare manufacturing markets in Asia, Europe, North America and the region.",
+    "regions": [
+      {
+        "name": "Asia",
+        "countries": [
+          "China",
+          "India",
+          "Taiwan",
+          "Japan",
+          "South Korea",
+          "Malaysia",
+          "Thailand"
+        ]
+      },
+      {
+        "name": "Europe",
+        "countries": [
+          "Germany",
+          "France",
+          "Italy",
+          "Czech Republic",
+          "Poland"
+        ]
+      },
+      {
+        "name": "North America",
+        "countries": [
+          "United States"
+        ]
+      },
+      {
+        "name": "The region",
+        "countries": [
+          "Egypt",
+          "Turkey"
+        ]
+      }
+    ],
+    "hub": "Hebron",
+    "mapLabel": "Schematic map of sourcing markets connected to Hebron, Palestine",
+    "note": "Selected manufacturing and sourcing markets. Specific supplier relationships, brands and authorizations are presented separately where formally confirmed."
+  },
+  "manufacturers": {
+    "kicker": "Partnership",
+    "title": "For international manufacturers",
+    "lead": "A platform for manufacturers seeking a reliable route into the Palestinian healthcare market.",
+    "items": [
+      {
+        "title": "Market access",
+        "text": "Local market knowledge and established relationships with healthcare organizations."
+      },
+      {
+        "title": "Warehousing",
+        "text": "8,600 m² of warehousing capacity supporting product availability and supply continuity."
+      },
+      {
+        "title": "Nationwide reach",
+        "text": "Supply support across Palestine, including the West Bank and Gaza."
+      },
+      {
+        "title": "Portfolio development",
+        "text": "Identification and development of product categories aligned with local market needs."
+      },
+      {
+        "title": "Commercial coordination",
+        "text": "Professional coordination of product information, quotations and customer requirements."
+      },
+      {
+        "title": "Long-term cooperation",
+        "text": "A partnership approach built around quality, reliability and sustainable growth."
+      }
+    ],
+    "ctaText": "We welcome international manufacturers seeking a professional, long-term partner in the Palestinian healthcare market.",
+    "ctaButton": "Discuss a partnership",
+    "emailSubject": "Partnership inquiry — international manufacturer"
+  },
+  "next": {
+    "kicker": "Looking ahead",
+    "title": "Expanding the portfolio. Strengthening the network.",
+    "lead": "Building the future of healthcare supply across Palestine.",
+    "items": [
+      {
+        "title": "Expand",
+        "text": "Broaden the medical consumables and healthcare supply portfolio."
+      },
+      {
+        "title": "Develop",
+        "text": "Respond to evolving market needs with practical product solutions."
+      },
+      {
+        "title": "Strengthen",
+        "text": "Build on infrastructure, service quality and nationwide reach."
+      },
+      {
+        "title": "Connect",
+        "text": "Develop stronger relationships with international manufacturers and healthcare providers."
+      },
+      {
+        "title": "Digitize",
+        "text": "Continue developing modern tools and processes for efficient supply operations."
+      },
+      {
+        "title": "Build",
+        "text": "Create sustainable partnerships that support better healthcare supply."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "Contact us",
+    "title": "Talk to our team",
+    "lead": "For quotations, product information or partnership inquiries, reach us directly.",
+    "phone": "Main phone",
+    "whatsapp": "WhatsApp",
+    "whatsappValue": "Message us",
+    "email": "Email",
+    "website": "Website",
+    "location": "Location",
+    "locationValue": "Hebron, Palestine · West Bank & Gaza",
+    "follow": "Follow us",
+    "call": "Call"
+  },
+  "footer": {
+    "tagline": "Medical consumables, surgical supplies and hospital products for healthcare providers across Palestine.",
+    "rights": "All rights reserved."
+  },
+  "products": {
+    "title": "Products",
+    "lead": "Browse products by category. Contact us for availability and quotations.",
+    "all": "All categories",
+    "empty": "No products have been listed in this category yet. Contact us — we may still be able to supply what you need.",
+    "category": "Category",
+    "origin": "Origin",
+    "units": "Available units",
+    "quoteTitle": "Request a quotation",
+    "quoteText": "Prices and availability are provided on request.",
+    "quoteWhatsapp": "Ask on WhatsApp",
+    "quoteEmail": "Ask by email",
+    "quoteMessage": "Hello, I would like a quotation for: {name}",
+    "back": "All products",
+    "related": "More in this category"
+  },
+  "stats": [
+    {
+      "value": "2012",
+      "label": "Established"
+    },
+    {
+      "value": "14+",
+      "label": "Years of experience"
+    },
+    {
+      "value": "8,600 m²",
+      "label": "Warehousing capacity",
+      "highlight": true
+    },
+    {
+      "value": "15+",
+      "label": "Sourcing markets"
+    }
+  ],
+  "why": {
+    "kicker": "Why New Supertex",
+    "title": "A professional supply partner for healthcare",
+    "lead": "For organizations that value dependable products, responsive service and supply continuity.",
+    "items": [
+      {
+        "title": "International sourcing",
+        "text": "Access to a diversified network of manufacturing and sourcing markets across Asia, Europe, North America and the wider region."
+      },
+      {
+        "title": "Product focus",
+        "text": "A practical portfolio centered on medical consumables, surgical supplies, sutures, operating room requirements, medical apparel and healthcare footwear."
+      },
+      {
+        "title": "Infrastructure",
+        "text": "8,600 m² of warehousing capacity supporting organized inventory and supply operations."
+      },
+      {
+        "title": "Nationwide reach",
+        "text": "Coverage across Palestine, with presence in the West Bank and Gaza."
+      },
+      {
+        "title": "Reliable service",
+        "text": "Customer-focused coordination designed to support healthcare facilities through clear communication and dependable supply."
+      },
+      {
+        "title": "Timely delivery",
+        "text": "Supply planning and delivery are core elements of our service promise."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Need a quotation or product information?",
+    "text": "Tell us what your facility needs and our team will get back to you.",
+    "quote": "Request a quote",
+    "whatsapp": "WhatsApp"
+  },
+  "pages": {
+    "about": {
+      "title": "About us",
+      "lead": "A trusted medical supply partner since 2012."
+    },
+    "solutions": {
+      "title": "Solutions",
+      "lead": "From product sourcing to supply coordination."
+    },
+    "distribution": {
+      "title": "Infrastructure & distribution",
+      "lead": "8,600 m² of warehousing and coverage across the West Bank and Gaza."
+    },
+    "manufacturers": {
+      "title": "For international manufacturers",
+      "lead": "A reliable route into the Palestinian healthcare market."
+    },
+    "contact": {
+      "title": "Contact us",
+      "lead": "Quotations, product information and partnership inquiries."
+    }
+  },
+  "quote": {
+    "kicker": "Quotation request",
+    "title": "Request a quote",
+    "lead": "Send us your request and our team will contact you.",
+    "name": "Full name",
+    "organization": "Hospital / organization",
+    "phone": "Phone",
+    "email": "Email",
+    "emailHint": "optional",
+    "message": "What do you need?",
+    "messageHint": "Products, quantities, delivery location…",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "success": "Thank you. Your request has been received and our team will contact you soon.",
+    "error": "Please check the highlighted fields.",
+    "unitChanged": "The available units for one of the products have changed. Remove it from the list, add it again, then resend.",
+    "rateLimited": "Too many requests. Please try again later or contact us on WhatsApp.",
+    "required": "Required",
+    "phoneInvalid": "Enter a valid phone number"
+  },
+  "basket": {
+    "add": "Add to quote",
+    "added": "Added to quote",
+    "title": "Your quote list",
+    "empty": "Your quote list is empty. Add products from the catalog, or describe what you need below.",
+    "qty": "Quantity",
+    "unit": "Unit",
+    "less": "Decrease quantity",
+    "more": "Increase quantity",
+    "remove": "Remove",
+    "clear": "Clear list",
+    "browse": "Browse products",
+    "count": "{n} products",
+    "short": "Quote",
+    "shortAdded": "Added"
+  },
+  "search": {
+    "placeholder": "Search products…",
+    "label": "Search products",
+    "results": "Results for “{q}”",
+    "none": "No products match “{q}”.",
+    "button": "Search"
+  },
+  "nav2": {
+    "allProducts": "All products",
+    "viewMore": "View more"
+  },
+  "brands": {
+    "kicker": "Brands",
+    "title": "Brands we supply"
+  },
+  "slider": {
+    "prev": "Previous",
+    "next": "Next",
+    "slide": "Slide"
+  },
+  "rows": {
+    "kicker": "Our catalog",
+    "title": "Products by department"
+  }
+}
