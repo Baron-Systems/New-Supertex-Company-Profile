@@ -78,9 +78,14 @@ NODE_MINOR=$(node -p 'process.versions.node.split(".")[1]')
 if (( NODE_MAJOR < 18 || (NODE_MAJOR == 18 && NODE_MINOR < 18) )); then fail "Node $(node -v) is too old. Install Node 20 LTS or newer."; fi
 if (( NODE_MAJOR < 20 )); then warn "Node $(node -v) works, but Node 20 LTS or newer is recommended."; else ok "Node $(node -v)"; fi
 
-if [[ ! -d node_modules ]] || [[ package-lock.json -nt node_modules/.package-lock.json ]]; then
+# Build tools (tailwindcss, typescript, prisma...) are devDependencies: always install them,
+# even when NODE_ENV=production is set in the environment. Reinstall if anything is missing.
+unset NODE_ENV
+export PRISMA_HIDE_UPDATE_MESSAGE=1
+if [[ ! -d node_modules ]] || [[ package-lock.json -nt node_modules/.package-lock.json ]] \
+   || ! npm ls --include=dev --depth=0 >/dev/null 2>&1; then
   step "Installing dependencies"
-  npm ci --no-audit --no-fund
+  npm ci --include=dev --no-audit --no-fund --loglevel=error
 fi
 
 # --- 3. settings (.env): created automatically on the first run ------------------
