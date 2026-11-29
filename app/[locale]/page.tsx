@@ -6,7 +6,7 @@ import Hero from "@/components/home/Hero";
 import BannerSlider, { type Slide } from "@/components/home/BannerSlider";
 import Stats from "@/components/home/Stats";
 import About from "@/components/home/About";
-import ProductsFab from "@/components/home/ProductsFab";
+import FloatingCta from "@/components/FloatingCta";
 import Portfolio from "@/components/home/Portfolio";
 import Brands from "@/components/home/Brands";
 import ProductRow from "@/components/home/ProductRow";
@@ -53,7 +53,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Why t={t} />
       <div className="bg-paper"><Sourcing t={t} /></div>
       <ContactCTA locale={locale} t={t} />
-      <ProductsFab href={`/${locale}/products`} label={t.nav.products} />
+      <FloatingCta href={`/${locale}/products`} label={t.nav.products} icon="products" showAfterScroll />
     </>
   );
 }

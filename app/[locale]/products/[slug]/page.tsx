@@ -1,3 +1,4 @@
+import FloatingCta from "@/components/FloatingCta";
 import { parseUnits, unitLabel } from "@/lib/units";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -119,6 +120,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </section>
       )}
+      <FloatingCta href={`/${locale}/contact#quote`} label={t.cta.quote} icon="quote" basketCount />
     </>
   );
 }

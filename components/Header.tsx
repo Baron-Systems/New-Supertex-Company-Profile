@@ -68,7 +68,7 @@ export default function Header({ locale, t, categories }: { locale: Locale; t: D
         </Link>
         <SearchBox action={productsHref} t={t} className="hidden max-w-xl flex-1 lg:block" />
         <div className="ms-auto flex items-center gap-2 lg:ms-0">
-          <BasketButton href={`${home}/contact#quote`} label={t.basket.title} />
+          <BasketButton href={`${home}/contact#quote`} emptyHref={productsHref} label={t.basket.title} />
           <LangSwitch locale={locale} label={t.lang.switchShort} aria={t.lang.switchAria} className="lg:hidden" />
           <LangSwitch locale={locale} label={t.lang.switchLabel} aria={t.lang.switchAria} className="hidden h-10 lg:inline-flex" />
           <Link href={`${home}/contact`} className="btn-primary hidden h-10 px-5 text-sm lg:inline-flex">{t.nav.contact}</Link>

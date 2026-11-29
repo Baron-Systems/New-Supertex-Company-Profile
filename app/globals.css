@@ -63,6 +63,17 @@
   html.js .route-map.is-visible .route-arc { animation: route-draw 1.4s cubic-bezier(.4,0,.2,1) forwards; }
   .route-pulse { animation: route-pulse 2.4s ease-out infinite; }
 }
+/* Floating shortcut buttons: a slow, soft teal glow (static shadow when motion is reduced). */
+.fab-glow { box-shadow: 0 10px 30px -10px rgba(18, 35, 74, .45), 0 0 0 0 rgba(71, 192, 170, .45); }
+@media (prefers-reduced-motion: no-preference) {
+  .fab-glow { animation: fab-glow 2.8s ease-in-out infinite; }
+  .fab-glow:hover { animation-play-state: paused; }
+}
+@keyframes fab-glow {
+  0%, 100% { box-shadow: 0 10px 30px -10px rgba(18, 35, 74, .45), 0 0 0 0 rgba(71, 192, 170, .45), 0 0 18px 2px rgba(71, 192, 170, .25); }
+  50%      { box-shadow: 0 10px 30px -10px rgba(18, 35, 74, .45), 0 0 0 10px rgba(71, 192, 170, 0), 0 0 26px 6px rgba(71, 192, 170, .45); }
+}
+
 @keyframes route-draw { to { stroke-dashoffset: 0; } }
 @keyframes route-pulse { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
 
