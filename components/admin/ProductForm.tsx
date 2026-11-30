@@ -31,7 +31,7 @@ export default function ProductForm({ product = empty }: { product?: ProductInpu
   const Err = ({ k }: { k: string }) => (err(k) ? <span className="mt-1 block text-xs text-red-600">{err(k)}</span> : null);
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); startTransition(() => action(fd)); }} className="grid gap-8 lg:grid-cols-12">
+    <form onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); startTransition(() => action(fd)); }} className="grid gap-8 pb-28 lg:grid-cols-12 lg:pb-0">
       {product.id && <input type="hidden" name="id" value={product.id} />}
 
       <div className="space-y-8 lg:col-span-8">
@@ -145,10 +145,13 @@ export default function ProductForm({ product = empty }: { product?: ProductInpu
           </label>
         </fieldset>
 
+        {/* Phones: the save bar stays fixed at the bottom of the screen. */}
+        <div className="fixed inset-x-0 bottom-0 z-20 space-y-2 border-t border-line bg-white/95 px-4 py-3 backdrop-blur lg:static lg:z-auto lg:space-y-3 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
         {state.error && <p role="alert" className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{state.error}</p>}
         <div className="flex gap-3">
           <button disabled={pending} className="btn-primary flex-1 disabled:opacity-60">{pending ? "Saving…" : product.id ? "Save changes" : "Add product"}</button>
           <Link href="/admin" className="btn-outline">Cancel</Link>
+        </div>
         </div>
       </div>
     </form>

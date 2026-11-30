@@ -43,17 +43,59 @@ export default async function AdminProducts({ searchParams }: Props) {
         </p>
       )}
 
-      <form className="mt-8 flex flex-wrap gap-3" role="search">
-        <input name="q" defaultValue={query} placeholder="Search by name…" className="field max-w-xs" />
-        <select name="category" defaultValue={cat ?? ""} className="field max-w-xs">
+      <form className="mt-6 grid grid-cols-[1fr_auto] gap-3 sm:mt-8 sm:flex sm:flex-wrap" role="search">
+        <input name="q" defaultValue={query} placeholder="Search by name…" className="field col-span-2 sm:max-w-xs" />
+        <select name="category" defaultValue={cat ?? ""} className="field min-w-0 sm:max-w-xs">
           <option value="">All categories</option>
           {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABEL_EN[c]}{hidden.has(c) ? " (hidden)" : ""}</option>)}
         </select>
         <button className="btn-outline h-[46px]">Filter</button>
-        {(query || cat) && <Link href="/admin" className="btn h-[46px] text-slate">Clear</Link>}
+        {(query || cat) && <Link href="/admin" className="btn col-span-2 h-[46px] text-slate sm:col-auto">Clear</Link>}
       </form>
 
-      <div className="mt-6 overflow-x-auto rounded border border-line bg-white">
+      {/* Phones: one card per product */}
+      <ul className="mt-6 space-y-3 md:hidden">
+        {products.length === 0 && (
+          <li className="rounded border border-line bg-white px-4 py-12 text-center text-sm text-slate">
+            {total === 0 ? "No products yet. Tap “Add product” to create the first one." : "No products match this filter."}
+          </li>
+        )}
+        {products.map((p) => {
+          const src = imageUrl(p.image);
+          return (
+            <li key={p.id} className="rounded border border-line bg-white p-4">
+              <div className="flex gap-3">
+                <Link href={`/admin/products/${p.id}`} className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded border border-line bg-paper">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {src ? <img src={src} alt="" className="h-full w-full object-contain" /> : <Package className="h-5 w-5 text-slate-400" />}
+                </Link>
+                <div className="min-w-0 flex-1">
+                  <Link href={`/admin/products/${p.id}`} className="block font-semibold leading-snug text-navy">{p.nameEn}</Link>
+                  <p className="font-ar text-sm text-slate"><bdi>{p.nameAr}</bdi></p>
+                  <p className="mt-1 text-xs text-slate">
+                    {isCategory(p.category) ? CATEGORY_LABEL_EN[p.category] : p.category}
+                    {hidden.has(p.category) && <span className="ms-1.5 rounded-sm bg-paper px-1.5 py-0.5 text-[11px] font-semibold">Hidden category</span>}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3">
+                <div className="flex items-center gap-4 text-xs font-medium text-slate">
+                  <span className="flex items-center gap-2"><ToggleForm id={p.id} field="published" on={p.published} label={`Published: ${p.nameEn}`} />Published</span>
+                  <span className="flex items-center gap-2"><ToggleForm id={p.id} field="featured" on={p.featured} label={`Featured: ${p.nameEn}`} />Featured</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Link href={`/admin/products/${p.id}`} className="flex h-9 w-9 items-center justify-center rounded text-slate hover:bg-paper hover:text-navy" aria-label={`Edit ${p.nameEn}`}>
+                    <Pencil className="h-4 w-4" />
+                  </Link>
+                  <DeleteForm id={p.id} name={p.nameEn} />
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-6 hidden overflow-x-auto rounded border border-line bg-white md:block">
         <table className="w-full min-w-[760px] text-sm">
           <thead className="border-b border-line bg-paper text-left text-xs font-semibold text-slate">
             <tr>
