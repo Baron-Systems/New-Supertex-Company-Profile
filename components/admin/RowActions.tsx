@@ -2,7 +2,7 @@
 
 import { useFormStatus } from "react-dom";
 import { Trash2 } from "lucide-react";
-import { deleteProductAction, toggleProductAction } from "@/app/admin/actions";
+import { deleteNewsAction, deleteProductAction, toggleNewsAction, toggleProductAction } from "@/app/admin/actions";
 
 function Switch({ on, label }: { on: boolean; label: string }) {
   const { pending } = useFormStatus();
@@ -38,6 +38,26 @@ export function DeleteForm({ id, name }: { id: number; name: string }) {
     >
       <input type="hidden" name="id" value={id} />
       <button className="flex h-8 w-8 items-center justify-center rounded text-slate hover:bg-red-50 hover:text-red-600" aria-label={`Delete ${name}`}>
+        <Trash2 className="h-4 w-4" />
+      </button>
+    </form>
+  );
+}
+
+export function NewsToggle({ id, on }: { id: number; on: boolean }) {
+  return (
+    <form action={toggleNewsAction}>
+      <input type="hidden" name="id" value={id} />
+      <Switch on={on} label="Published" />
+    </form>
+  );
+}
+
+export function NewsDelete({ id, title }: { id: number; title: string }) {
+  return (
+    <form action={deleteNewsAction} onSubmit={(e) => { if (!confirm(`Delete the article "${title}"? This cannot be undone.`)) e.preventDefault(); }}>
+      <input type="hidden" name="id" value={id} />
+      <button className="flex h-8 w-8 items-center justify-center rounded text-slate hover:bg-red-50 hover:text-red-600" aria-label={`Delete ${title}`}>
         <Trash2 className="h-4 w-4" />
       </button>
     </form>

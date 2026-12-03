@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 const LINKS = [
   { href: "/admin", label: "Products", match: (p: string) => p === "/admin" || p.startsWith("/admin/products") },
   { href: "/admin/requests", label: "Quote requests", match: (p: string) => p.startsWith("/admin/requests") },
+  { href: "/admin/news", label: "News", match: (p: string) => p.startsWith("/admin/news") },
   { href: "/admin/banners", label: "Slider", match: (p: string) => p.startsWith("/admin/banners") },
   { href: "/admin/categories", label: "Categories", match: (p: string) => p.startsWith("/admin/categories") },
   { href: "/admin/brands", label: "Brands", match: (p: string) => p.startsWith("/admin/brands") },

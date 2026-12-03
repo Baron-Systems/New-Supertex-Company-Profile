@@ -5,14 +5,16 @@ import { imageUrl } from "@/lib/image-url";
 import Hero from "@/components/home/Hero";
 import BannerSlider, { type Slide } from "@/components/home/BannerSlider";
 import Stats from "@/components/home/Stats";
+import PulseLine from "@/components/home/PulseLine";
 import About from "@/components/home/About";
+import LatestNews from "@/components/home/LatestNews";
+import { latestNews } from "@/lib/news";
 import FloatingCta from "@/components/FloatingCta";
 import Portfolio from "@/components/home/Portfolio";
 import Brands from "@/components/home/Brands";
 import ProductRow from "@/components/home/ProductRow";
 import Why from "@/components/home/Why";
 import Sourcing from "@/components/home/Sourcing";
-import ContactCTA from "@/components/ContactCTA";
 import SectionHead from "@/components/home/SectionHead";
 
 export const dynamic = "force-dynamic";
@@ -22,8 +24,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
   const ar = locale === "ar";
-  const [counts, featured, rows, banners, brands, images, categories] = await Promise.all([
-    categoryCounts(), featuredProducts(t), categoryRows(t), activeBanners(), allBrands(), categoryImages(), visibleCategories(),
+  const [counts, featured, rows, banners, brands, images, categories, news] = await Promise.all([
+    categoryCounts(), featuredProducts(t), categoryRows(t), activeBanners(), allBrands(), categoryImages(), visibleCategories(), latestNews(locale),
   ]);
 
   const slides: Slide[] = banners.map((b) => {
@@ -34,8 +36,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      {slides.length > 0 ? <BannerSlider slides={slides} dir={dirOf(locale)} labels={t.slider} /> : <Hero locale={locale} t={t} />}
+      <div className="relative">
+        {slides.length > 0 ? <BannerSlider slides={slides} dir={dirOf(locale)} labels={t.slider} /> : <Hero locale={locale} t={t} />}
+        <PulseLine />
+      </div>
       <Stats t={t} />
+      <LatestNews items={news} locale={locale} t={t} />
       <About t={t} moreHref={`/${locale}/about`} />
       {categories.length > 0 && <Portfolio locale={locale} t={t} counts={counts} images={images} categories={categories} />}
       <Brands t={t} brands={brands} />
@@ -52,7 +58,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       )}
       <Why t={t} />
       <div className="bg-paper"><Sourcing t={t} /></div>
-      <ContactCTA locale={locale} t={t} />
       <FloatingCta href={`/${locale}/products`} label={t.nav.products} icon="products" showAfterScroll />
     </>
   );

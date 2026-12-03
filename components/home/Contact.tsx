@@ -12,7 +12,7 @@ export default function ContactDetails({ t }: { t: Dictionary }) {
     { label: c.whatsapp, value: c.whatsappValue, href: site.whatsapp, Icon: WhatsappIcon, external: true },
     { label: c.email, value: site.email, href: `mailto:${site.email}`, Icon: Mail, ltr: true },
     { label: c.website, value: site.website, href: site.url, Icon: Globe, ltr: true, external: true },
-    { label: c.location, value: c.locationValue, Icon: MapPin },
+    { label: c.location, value: c.locationValue, href: site.location.mapsUrl, Icon: MapPin, external: true },
   ];
   return (
     <div>

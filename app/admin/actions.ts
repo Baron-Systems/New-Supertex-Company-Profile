@@ -309,3 +309,96 @@ export async function saveCategoryImageAction(_prev: SimpleFormState, form: Form
   revalidatePath("/admin/categories");
   return { ok: true };
 }
+
+/* ---------- news ---------- */
+
+const newsSchema = z.object({
+  id: z.coerce.number().int().positive().optional(),
+  titleAr: z.string().trim().min(3, "Required").max(200),
+  titleEn: z.string().trim().max(200),
+  excerptAr: z.string().trim().max(400),
+  excerptEn: z.string().trim().max(400),
+  bodyAr: z.string().trim().min(10, "Write the article text").max(20000),
+  bodyEn: z.string().trim().max(20000),
+  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date"),
+  published: z.boolean(),
+}).refine((v) => !v.bodyEn || v.titleEn, { message: "Add an English title, or leave the English text empty", path: ["titleEn"] });
+
+export type NewsFormState = ProductFormState;
+
+async function uniqueNewsSlug(base: string) {
+  let slug = base;
+  for (let i = 2; await db.news.findUnique({ where: { slug }, select: { id: true } }); i++) slug = `${base}-${i}`;
+  return slug;
+}
+
+function refreshNews() {
+  revalidatePath("/[locale]", "layout");
+  revalidatePath("/admin/news");
+}
+
+export async function saveNewsAction(_prev: NewsFormState, form: FormData): Promise<NewsFormState> {
+  await requireAdmin();
+  const parsed = newsSchema.safeParse({
+    id: form.get("id") || undefined,
+    titleAr: form.get("titleAr") ?? "", titleEn: form.get("titleEn") ?? "",
+    excerptAr: form.get("excerptAr") ?? "", excerptEn: form.get("excerptEn") ?? "",
+    bodyAr: form.get("bodyAr") ?? "", bodyEn: form.get("bodyEn") ?? "",
+    publishedAt: form.get("publishedAt") ?? "",
+    published: form.get("published") === "on",
+  });
+  if (!parsed.success) {
+    return { error: "Please fix the highlighted fields.", fieldErrors: z.flattenError(parsed.error).fieldErrors };
+  }
+  const { id, publishedAt, ...data } = parsed.data;
+  const existing = id ? await db.news.findUnique({ where: { id } }) : null;
+  if (id && !existing) return { error: "This article no longer exists." };
+
+  let image = existing?.image ?? null;
+  const file = uploadedFile(form, "image");
+  if (file) {
+    const saved = await saveImage(file);
+    if (!saved.ok) return { error: saved.error, fieldErrors: { image: [saved.error] } };
+    image = saved.name;
+  } else if (form.get("removeImage") === "on") {
+    image = null;
+  }
+
+  // Today → live now; a past day → midday; a future day → the start of that day (Hebron time).
+  // Editing an article without changing its date keeps the original time.
+  const todayHebron = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hebron" }).format(new Date());
+  const day = publishedAt === todayHebron ? new Date()
+    : publishedAt < todayHebron ? new Date(`${publishedAt}T10:00:00Z`)
+    : new Date(`${publishedAt}T00:00:00+02:00`);
+  const sameDay = existing && new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hebron" }).format(existing.publishedAt) === publishedAt;
+  const values = { ...data, image, publishedAt: sameDay ? existing.publishedAt : day };
+
+  if (existing) {
+    await db.news.update({ where: { id: existing.id }, data: values });
+    if (existing.image && existing.image !== image) await deleteImage(existing.image);
+  } else {
+    const base = data.titleEn ? slugify(data.titleEn) : `news-${publishedAt}`;
+    await db.news.create({ data: { ...values, slug: await uniqueNewsSlug(base === "product" ? `news-${publishedAt}` : base) } });
+  }
+  refreshNews();
+  redirect(`/admin/news?saved=${existing ? "updated" : "created"}`);
+}
+
+export async function toggleNewsAction(form: FormData) {
+  await requireAdmin();
+  const id = Number(form.get("id"));
+  const n = Number.isInteger(id) ? await db.news.findUnique({ where: { id }, select: { published: true } }) : null;
+  if (!n) return;
+  await db.news.update({ where: { id }, data: { published: !n.published } });
+  refreshNews();
+}
+
+export async function deleteNewsAction(form: FormData) {
+  await requireAdmin();
+  const id = Number(form.get("id"));
+  const n = Number.isInteger(id) ? await db.news.findUnique({ where: { id } }) : null;
+  if (!n) return;
+  await db.news.delete({ where: { id } });
+  await deleteImage(n.image);
+  refreshNews();
+}

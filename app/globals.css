@@ -92,3 +92,17 @@
 .row-scroll { scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; }
 .row-scroll::-webkit-scrollbar { display: none; }
 .row-scroll > li { scroll-snap-align: start; }
+
+/* Heart-monitor pulse on the bottom edge of the hero image, moving in reading direction */
+.pulse { background: linear-gradient(to top, rgba(18, 35, 74, .55), transparent); }
+.pulse-track {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='48' viewBox='0 0 260 48'%3E%3Cpath d='M0 32H86q6-7 12 0h8l4 6 7-32 7 38 5-12h13q9-11 18 0h100' fill='none' stroke='%2347C0AA' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 260px 48px;
+  filter: drop-shadow(0 0 4px rgba(71, 192, 170, .8));
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 70%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 12%, #000 70%, transparent);
+}
+[dir="rtl"] .pulse-track { transform: scaleX(-1); }
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-track { animation: pulse-move 2.6s linear infinite; }
+}
+@keyframes pulse-move { from { background-position-x: 0; } to { background-position-x: 260px; } }

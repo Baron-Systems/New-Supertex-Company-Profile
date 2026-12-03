@@ -18,7 +18,7 @@ export function getDictionary(locale: Locale): Dictionary {
 
 export const dirOf = (l: Locale) => (l === "ar" ? "rtl" : "ltr");
 
-type PageKey = "about" | "solutions" | "distribution" | "manufacturers" | "contact";
+type PageKey = "about" | "solutions" | "distribution" | "manufacturers" | "contact" | "news";
 
 /** Metadata for the inner pages, with hreflang alternates. */
 export function pageMetadata(locale: string, key: PageKey) {

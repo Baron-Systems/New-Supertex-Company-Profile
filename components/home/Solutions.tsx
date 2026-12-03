@@ -8,7 +8,7 @@ export default function Solutions({ t }: { t: Dictionary }) {
       <div className="container section-grid">
         <SectionHead index="04" kicker={s.kicker} title={s.title} lead={s.lead} />
         <div className="section-body reveal">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:gap-5">
             {s.items.map((it, i) => (
               <li key={it.title} className="card flex gap-4 shadow-card">
                 <span className="num-circle">{i + 1}</span>

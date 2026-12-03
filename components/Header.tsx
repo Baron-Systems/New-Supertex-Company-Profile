@@ -52,6 +52,7 @@ export default function Header({ locale, t, categories }: { locale: Locale; t: D
     { href: `${home}/solutions`, label: t.nav.solutions },
     { href: `${home}/distribution`, label: t.nav.distribution },
     { href: `${home}/manufacturers`, label: t.nav.partners },
+    { href: `${home}/news`, label: t.nav.news },
     { href: `${home}/contact`, label: t.nav.contact },
   ];
   const isActive = (href: string) => (href === home ? pathname === home : pathname.startsWith(href));

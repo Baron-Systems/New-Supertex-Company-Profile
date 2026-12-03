@@ -51,6 +51,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     telephone: site.phoneTel,
     foundingDate: "2012",
     address: { "@type": "PostalAddress", addressLocality: "Hebron", addressCountry: "PS" },
+    location: {
+      "@type": "Place",
+      geo: { "@type": "GeoCoordinates", latitude: site.location.lat, longitude: site.location.lng },
+      hasMap: site.location.mapsUrl,
+    },
     sameAs: Object.values(site.social),
   };
 

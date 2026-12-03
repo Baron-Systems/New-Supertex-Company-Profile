@@ -16,7 +16,8 @@ export default function CountUp({ value, duration = 1400 }: { value: string; dur
     const el = ref.current;
     if (!el) return;
     const [, pre, , post] = m;
-    const fmt = (n: number) => `${pre}${Math.round(n).toLocaleString("en-US")}${post}`;
+    const grouped = m[2].includes(",");
+    const fmt = (n: number) => `${pre}${grouped ? Math.round(n).toLocaleString("en-US") : Math.round(n)}${post}`;
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;

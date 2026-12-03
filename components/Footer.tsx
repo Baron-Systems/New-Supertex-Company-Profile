@@ -15,7 +15,7 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
         </div>
         <nav aria-label="Footer" className="md:col-span-4">
           <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
-            {([["", t.nav.home], ["/about", t.nav.about], ["/products", t.nav.products], ["/solutions", t.nav.solutions], ["/distribution", t.nav.distribution], ["/manufacturers", t.nav.partners], ["/contact", t.nav.contact]] as const).map(([href, label]) => (
+            {([["", t.nav.home], ["/about", t.nav.about], ["/products", t.nav.products], ["/solutions", t.nav.solutions], ["/distribution", t.nav.distribution], ["/manufacturers", t.nav.partners], ["/news", t.nav.news], ["/contact", t.nav.contact]] as const).map(([href, label]) => (
               <li key={href}><Link className="hover:text-white" href={`${home}${href}`}>{label}</Link></li>
             ))}
           </ul>
@@ -26,6 +26,8 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
             <a className="num hover:text-white" href={`tel:${site.phoneTel}`} dir="ltr">{site.phoneDisplay}</a>
             <br />
             <a className="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
+            <br />
+            <a className="hover:text-white" href={site.location.mapsUrl} target="_blank" rel="noopener noreferrer">{t.contact.locationValue}</a>
           </p>
         </div>
       </div>

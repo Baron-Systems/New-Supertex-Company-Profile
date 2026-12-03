@@ -92,3 +92,23 @@ model CategorySetting {
   /// Hidden categories and all their products disappear from the public site
   hidden Boolean @default(false)
 }
+
+/// News articles, managed in /admin/news. Arabic is required; an article without an English title is shown on the Arabic site only.
+model News {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  titleAr     String
+  titleEn     String   @default("")
+  excerptAr   String   @default("")
+  excerptEn   String   @default("")
+  bodyAr      String
+  bodyEn      String   @default("")
+  /// File name inside /uploads, or null
+  image       String?
+  published   Boolean  @default(true)
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, publishedAt])
+}

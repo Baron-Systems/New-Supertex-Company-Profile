@@ -22,7 +22,8 @@
     "skip": "Skip to content",
     "home": "Home",
     "distribution": "Distribution",
-    "requests": "Requests"
+    "requests": "Requests",
+    "news": "News"
   },
   "hero": {
     "eyebrow": "Medical supplies since 2012",
@@ -192,14 +193,6 @@
       {
         "title": "Hospitals",
         "text": "Broad medical consumables and hospital supply coverage for day-to-day operations."
-      },
-      {
-        "title": "Critical care",
-        "text": "Consumables supporting intensive care units and other high-demand hospital departments."
-      },
-      {
-        "title": "Laboratory & diagnostics",
-        "text": "General consumables supporting laboratory and diagnostic workflows."
       },
       {
         "title": "Operating rooms",
@@ -391,7 +384,10 @@
     "location": "Location",
     "locationValue": "Hebron, Palestine · West Bank & Gaza",
     "follow": "Follow us",
-    "call": "Call"
+    "call": "Call",
+    "mapTitle": "Find us on the map",
+    "openMap": "Open in Google Maps",
+    "directions": "Get directions"
   },
   "footer": {
     "tagline": "Medical consumables, surgical supplies and hospital products for healthcare providers across Palestine.",
@@ -489,6 +485,10 @@
     "contact": {
       "title": "Contact us",
       "lead": "Quotations, product information and partnership inquiries."
+    },
+    "news": {
+      "title": "News",
+      "lead": "The latest news, activities and partnerships from New Supertex."
     }
   },
   "quote": {
@@ -550,5 +550,18 @@
   "rows": {
     "kicker": "Our catalog",
     "title": "Products by department"
+  },
+  "news": {
+    "readMore": "Read more",
+    "empty": "No news has been published yet. Check back soon.",
+    "more": "More news",
+    "all": "All news",
+    "back": "Back to news",
+    "prev": "Newer",
+    "next": "Older",
+    "page": "Page {n} of {total}",
+    "share": "Share",
+    "kicker": "News",
+    "latest": "Latest news"
   }
 }
